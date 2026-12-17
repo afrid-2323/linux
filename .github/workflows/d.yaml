@@ -1,8 +1,8 @@
 name: test-Matrix
 
-on: 
+on:
   push:
-    branches: '*'
+    branches: ['*']
 
 jobs:
   test:
@@ -10,27 +10,23 @@ jobs:
     strategy:
       # max-parallel: 2
       matrix:
-        os: [ ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         node-version: [16, 18]
         exclude:
           - os: windows-latest
             node-version: 18
           - os: ubuntu-latest
             node-version: 16
-        include:
-          - os: ubuntu-latest
-            node-version: 18
-          - os: windows-latest
-            node-version: 16
     steps:
       - name: checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: install nodejs
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
 
-       - name: summary for jobs
-         run: |     
-            echo "result ${{ matrix.node-version }} is passed" >> "$GITHUB_STEP_SUMMARY"
+      - name: summary for jobs
+        shell: bash
+        run: |
+          echo "result ${{ matrix.node-version }} is passed" >> "$GITHUB_STEP_SUMMARY"
